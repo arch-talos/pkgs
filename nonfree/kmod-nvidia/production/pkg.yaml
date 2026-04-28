@@ -29,7 +29,7 @@ steps:
         cd kernel
 
         # Explicitly specify LLVM binutils for ThinLTO compatibility, https://github.com/NVIDIA/open-gpu-kernel-modules/issues/214
-        make LD=ld.lld OBJDUMP=llvm-objdump -j $(nproc) SYSSRC=/src
+        make LD=ld.lld OBJDUMP=llvm-objdump CONFIG_DEBUG_INFO_BTF_MODULES= -j $(nproc) SYSSRC=/src
     install:
       - |
         cd kernel
